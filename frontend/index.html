@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyStore · Demo Shop</title>
+    <!-- Base styling + Toastify theme for UI notifications -->
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  </head>
+  <body data-theme="light">
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">MyStore</div>
+        <nav>
+          <a href="./index.html" class="active">Storefront</a>
+          <a href="./admin.html">Admin</a>
+          <a href="../api-docs/index.html" target="_blank" rel="noreferrer">API Docs</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+      </header>
+
+      <!-- View: user selector drives which customer the controller loads -->
+      <section class="panel" id="users-panel">
+        <h2>Choose a customer</h2>
+        <p>Select a profile to act as that user. Cart operations follow the active customer.</p>
+        <div id="user-list" class="user-grid"></div>
+      </section>
+
+      <div class="grid two-column">
+        <!-- View: cart panel binds to data from the StoreModel cart state -->
+        <section class="panel" id="cart-panel">
+          <h2>Cart overview</h2>
+          <p id="cart-empty">Pick a customer above to load their cart.</p>
+          <div id="cart-summary" hidden>
+            <strong id="current-user-name"></strong>
+            <div class="chip-list">
+              <span class="chip" id="cart-id-chip"></span>
+              <span class="chip" id="cart-updated-chip"></span>
+            </div>
+            <div class="actions" style="margin-top:0.75rem;">
+              <button id="create-cart" type="button">Create fresh cart</button>
+              <button id="refresh-cart" type="button" class="secondary">Refresh cart</button>
+            </div>
+          </div>
+          <div id="cart-items" class="cart-items"></div>
+          <div id="cart-total" class="status-pill" style="margin-top:1rem;"></div>
+        </section>
+
+        <!-- View: catalog panel publishes add-to-cart events for the controller -->
+        <section class="panel" id="catalog-panel">
+          <h2>Featured catalog</h2>
+          <p>Add products directly to the active cart.</p>
+          <div id="product-list" class="product-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Library integration: Toastify for notifications, then our MVC scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="./client.js"></script>
+    <script src="./store-app.js"></script>
+  </body>
+</html>
