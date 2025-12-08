@@ -54,9 +54,7 @@
         "Content-Type": "application/json",
         ...headers,
       };
-      if (auth) {
-        finalHeaders["X-App-Key"] = this.appKey;
-      }
+      // TODO: Append to the headers, in `X-App-Key`, the value in this.appkey
 
       const response = await fetch(this.formatUrl(path), {
         method,
@@ -93,7 +91,7 @@
     // Users
     /** @returns {Promise<Array<any>>} */
     listUsers() {
-      return this.request("/api/users");
+      throw new Error("Workshop TODO: implement ApiClient.listUsers");
     }
 
     /**
@@ -107,7 +105,7 @@
     // Products
     /** @returns {Promise<Array<any>>} */
     listProducts() {
-      return this.request("/api/products");
+      throw new Error("Workshop TODO: implement ApiClient.listProducts");
     }
 
     /**
@@ -123,7 +121,7 @@
      * @returns {Promise<any>}
      */
     createProduct(payload) {
-      return this.request("/api/products", { method: "POST", body: payload });
+      throw new Error("Workshop TODO: implement ApiClient.createProduct");
     }
 
     /**
@@ -132,7 +130,7 @@
      * @returns {Promise<any>}
      */
     updateProduct(id, payload) {
-      return this.request(`/api/products/${id}`, { method: "PATCH", body: payload });
+      throw new Error("Workshop TODO: implement ApiClient.updateProduct");
     }
 
     // Carts
@@ -141,8 +139,7 @@
      * @returns {Promise<Array<any>>}
      */
     listCarts(userId) {
-      const query = userId ? `?userId=${encodeURIComponent(userId)}` : "";
-      return this.request(`/api/carts${query}`);
+      throw new Error("Workshop TODO: implement ApiClient.listCarts");
     }
 
     /**
@@ -158,7 +155,7 @@
      * @returns {Promise<any>}
      */
     createCart(payload) {
-      return this.request("/api/carts", { method: "POST", body: payload });
+      throw new Error("Workshop TODO: implement ApiClient.createCart");
     }
 
     /**
@@ -167,7 +164,7 @@
      * @returns {Promise<any>}
      */
     addItemToCart(cartId, payload) {
-      return this.request(`/api/carts/${cartId}/items`, { method: "POST", body: payload });
+      throw new Error("Workshop TODO: implement ApiClient.addItemToCart");
     }
 
     /**
@@ -176,13 +173,13 @@
      * @returns {Promise<any>}
      */
     removeItemFromCart(cartId, productId) {
-      return this.request(`/api/carts/${cartId}/items/${productId}`, { method: "DELETE" });
+      throw new Error("Workshop TODO: implement ApiClient.removeItemFromCart");
     }
 
     // Summary
     /** @returns {Promise<any>} */
     summary() {
-      return this.request("/api/summary");
+      throw new Error("Workshop TODO: implement ApiClient.summary");
     }
   }
 

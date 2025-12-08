@@ -55,27 +55,8 @@
      * @param {Array<any>} products
      */
     renderProducts(products) {
-      this.dom.productsTable.innerHTML = "";
-      if (!products.length) {
-        this.dom.productsTable.innerHTML = "<p>No products available.</p>";
-        return;
-      }
-      products.forEach((product) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${product.name}</h3>
-          <small>${product.id}</small>
-          <form class="inline-form" data-product-form="${product.id}">
-            <input type="number" step="0.01" min="0" name="price" value="${product.price}" required />
-            <input type="text" name="category" value="${product.category}" placeholder="Category" />
-            <input type="text" name="name" value="${product.name}" placeholder="Name" />
-            <textarea name="description" placeholder="Description">${product.description || ""}</textarea>
-            <button type="submit">Save</button>
-          </form>
-        `;
-        this.dom.productsTable.appendChild(card);
-      });
+      // Implementation intentionally removed for the workshop walkthrough.
+      this.dom.productsTable.innerHTML = "<p>TODO: renderProducts implementation</p>";
     }
 
     /** Lazily instantiates the Chart.js instance so summary rendering can reuse it. */
@@ -194,36 +175,17 @@
 
     /** Fetches products then hands them to the view. */
     async loadProducts() {
-      // Reads product list via REST. All fetch details live in client.js so the
-      // controller simply awaits business data.
-      const products = await this.api.listProducts();
-      this.view.renderProducts(products);
+      throw new Error("Workshop TODO: implement AdminController.loadProducts");
     }
 
     /** Loads KPI summary + chart data from the backend. */
     async loadSummary() {
-      // Summary drives the insights card + chart. Again, the API call is a thin
-      // wrapper so the controller focuses on orchestration.
-      const summary = await this.api.summary();
-      this.view.renderSummary(summary);
+      throw new Error("Workshop TODO: implement AdminController.loadSummary");
     }
 
     /** Builds payload from the form and posts it to the API. */
     async createProduct() {
-      const payload = {
-        name: this.view.dom.productName.value.trim(),
-        price: Number(this.view.dom.productPrice.value),
-        category: this.view.dom.productCategory.value.trim() || "misc",
-        description: this.view.dom.productDescription.value.trim(),
-      };
-      try {
-        await this.api.createProduct(payload);
-        this.view.toast("Product added", "success");
-        this.view.dom.createProductForm.reset();
-        await Promise.all([this.loadProducts(), this.loadSummary()]);
-      } catch (err) {
-        this.view.toast(err.message, "error");
-      }
+      throw new Error("Workshop TODO: implement AdminController.createProduct");
     }
 
     /**
@@ -232,30 +194,7 @@
      * @param {FormData} formData
      */
     async updateProduct(id, formData) {
-      const payload = {};
-      const priceValue = formData.get("price");
-      if (priceValue) {
-        payload.price = Number(priceValue);
-      }
-      const categoryValue = formData.get("category");
-      if (categoryValue) {
-        payload.category = categoryValue.trim();
-      }
-      const nameValue = formData.get("name");
-      if (nameValue) {
-        payload.name = nameValue.trim();
-      }
-      const descValue = formData.get("description");
-      if (typeof descValue === "string") {
-        payload.description = descValue.trim();
-      }
-      try {
-        await this.api.updateProduct(id, payload);
-        this.view.toast("Product updated", "success");
-        await Promise.all([this.loadProducts(), this.loadSummary()]);
-      } catch (err) {
-        this.view.toast(err.message, "error");
-      }
+      throw new Error("Workshop TODO: implement AdminController.updateProduct");
     }
   }
 

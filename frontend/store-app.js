@@ -19,16 +19,12 @@
 
     /** @returns {Promise<Array<any>>} */
     async fetchUsers() {
-      // REST call: delegates to the API client so controllers/views never touch
-      // fetch directly.
-      this.state.users = await this.api.listUsers();
-      return this.state.users;
+      throw new Error("Workshop TODO: implement StoreModel.fetchUsers");
     }
 
     /** @returns {Promise<Array<any>>} */
     async fetchProducts() {
-      this.state.products = await this.api.listProducts();
-      return this.state.products;
+      throw new Error("Workshop TODO: implement StoreModel.fetchProducts");
     }
 
     /**
@@ -36,18 +32,13 @@
      * @returns {any}
      */
     setCurrentUser(userId) {
-      const selected = this.state.users.find((user) => user.id === userId) || null;
-      this.state.currentUser = selected;
-      this.state.cart = null;
-      return selected;
+      // NOTE: Intentionally left incomplete for the live demo.
+      throw new Error("Workshop TODO: implement StoreModel.setCurrentUser");
     }
 
     /** @returns {Promise<any>} */
     async fetchCartForCurrentUser() {
-      if (!this.state.currentUser) return null;
-      const carts = await this.api.listCarts(this.state.currentUser.id);
-      this.state.cart = carts[0] || null;
-      return this.state.cart;
+      throw new Error("Workshop TODO: implement StoreModel.fetchCartForCurrentUser");
     }
 
     /**
@@ -55,23 +46,12 @@
      * @returns {Promise<any>}
      */
     async ensureCart() {
-      if (!this.state.currentUser) {
-        throw new Error("Select a customer first");
-      }
-      if (!this.state.cart) {
-        // API call demonstrates POSTing JSON via the shared client.
-        this.state.cart = await this.api.createCart({ userId: this.state.currentUser.id, items: [] });
-      }
-      return this.state.cart;
+      throw new Error("Workshop TODO: implement StoreModel.ensureCart");
     }
 
     /** @returns {Promise<any>} */
     async createFreshCart() {
-      if (!this.state.currentUser) {
-        throw new Error("Select a customer first");
-      }
-      this.state.cart = await this.api.createCart({ userId: this.state.currentUser.id, items: [] });
-      return this.state.cart;
+      throw new Error("Workshop TODO: implement StoreModel.createFreshCart");
     }
 
     /**
@@ -81,12 +61,7 @@
      * @returns {Promise<any>}
      */
     async addProductToCart(productId, quantity = 1) {
-      await this.ensureCart();
-      this.state.cart = await this.api.addItemToCart(this.state.cart.id, {
-        productId,
-        quantity,
-      });
-      return this.state.cart;
+      throw new Error("Workshop TODO: implement StoreModel.addProductToCart");
     }
 
     /**
@@ -95,9 +70,7 @@
      * @returns {Promise<any>}
      */
     async removeItem(productId) {
-      if (!this.state.cart) return null;
-      this.state.cart = await this.api.removeItemFromCart(this.state.cart.id, productId);
-      return this.state.cart;
+      throw new Error("Workshop TODO: implement StoreModel.removeItem");
     }
   }
 
