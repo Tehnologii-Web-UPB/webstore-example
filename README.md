@@ -1,9 +1,15 @@
-# MyStore Frontend
+# MyStore
 
-Static assets live in `frontend`. Open:
+Node.js 22.12 or newer. From this folder:
 
-- `frontend/index.html` for the customer view
-- `frontend/admin.html` for the catalog admin view
+1. `npm install`
+2. `npm start` runs the API at http://localhost:4000
+3. `npm run frontend` serves the pages. Open the printed URL.
+
+The shop scripts are ES modules, so the pages are loaded from that server.
+
+- `frontend/index.html` is the customer view
+- `frontend/admin.html` is the catalog admin view
 
 ---
 
@@ -17,7 +23,7 @@ Expect real projects to provide at least one of these formats. Markdown covers n
 
 ## Source layout
 
-- `frontend/client.js` — API helper that wraps `fetch` and injects the `X-App-Key` header.
+- `frontend/client.js` — API helper that wraps `fetch` and injects the `X-App-Key` header. `store-app.js` and `admin.js` import `createClient` from here.
 - `frontend/store-app.js` — customer-facing logic (user selection, cart updates, Toastify notifications).
 - `frontend/admin.js` — catalog management logic and summary chart wiring.
 
@@ -41,8 +47,8 @@ Two CDN-loaded dependencies are used:
 Workflow when adopting similar libraries:
 
 - Read the official documentation to confirm the global symbol that the CDN exposes and to copy the minimal example.
-- Load the script tag near the end of `<body>` and wrap your custom code inside `DOMContentLoaded` to ensure the globals exist.
-- Pin CDN URLs to explicit versions to avoid breaking changes.
+- Load a library with a classic script tag, then load the shop module after it. `DOMContentLoaded` still runs after the module is evaluated.
+- Pin CDN URLs to explicit versions. Toastify is 1.12.0, Chart.js is 4.6.3, and Stoplight Elements is 9.0.30.
 - Keep configuration objects adjacent to the component that uses them so adjustments remain localized.
 
-This README covers the frontend only; see `backend/README.md` for the minimal API instructions.
+`npm run lint:check` runs oxlint and oxfmt. See `backend/README.md` for the API process.

@@ -12,12 +12,12 @@
   --shadow-soft: 0 15px 30px rgba(15, 23, 42, 0.08);
   --radius: 20px;
   --transition: 0.2s ease;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
   color: var(--text-main);
 }
 
-body[data-theme="dark"] {
+body[data-theme='dark'] {
   --bg-page: #0f172a;
   --bg-card: #141f36;
   --bg-alt: #1f2a46;
@@ -107,7 +107,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-body[data-theme="dark"] .hero {
+body[data-theme='dark'] .hero {
   background: linear-gradient(120deg, #1e293b, #312e81);
   border-color: rgba(255, 255, 255, 0.1);
 }
@@ -160,7 +160,9 @@ button,
   background: var(--accent);
   color: #fff;
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 button:hover,
@@ -249,9 +251,9 @@ textarea {
   color: var(--text-main);
 }
 
-body[data-theme="dark"] input,
-body[data-theme="dark"] select,
-body[data-theme="dark"] textarea {
+body[data-theme='dark'] input,
+body[data-theme='dark'] select,
+body[data-theme='dark'] textarea {
   background: rgba(20, 31, 54, 0.8);
   color: #fff;
 }
