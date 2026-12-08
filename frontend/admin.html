@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,7 +6,10 @@
     <title>MyStore · Admin Console</title>
     <!-- Base styles + Toastify theme so View + Controller can focus on logic -->
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
+    />
   </head>
   <body data-theme="light">
     <div class="app-shell">
@@ -63,15 +66,17 @@
         <h2>Store insights</h2>
         <p>Charts and stats powered by <code>/api/summary</code>.</p>
         <canvas id="admin-chart" height="240"></canvas>
-        <div id="summary-stats" style="margin-top:1rem;"></div>
+        <div id="summary-stats" style="margin-top: 1rem"></div>
       </section>
     </div>
 
     <!-- Library stack: Chart.js renders analytics, Toastify shows notifications -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <!-- MVC wiring: client.js exposes the Model, admin.js hosts the View+Controller -->
-    <script src="./client.js"></script>
-    <script src="./admin.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0"></script>
+    <!-- MVC wiring: admin.js imports the API client and hosts the View and Controller -->
+    <script type="module" src="./admin.js"></script>
   </body>
 </html>

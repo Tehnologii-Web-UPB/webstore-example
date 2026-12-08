@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,7 +6,10 @@
     <title>MyStore · Demo Shop</title>
     <!-- Base styling + Toastify theme for UI notifications -->
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css"
+    />
   </head>
   <body data-theme="light">
     <div class="app-shell">
@@ -38,13 +41,13 @@
               <span class="chip" id="cart-id-chip"></span>
               <span class="chip" id="cart-updated-chip"></span>
             </div>
-            <div class="actions" style="margin-top:0.75rem;">
+            <div class="actions" style="margin-top: 0.75rem">
               <button id="create-cart" type="button">Create fresh cart</button>
               <button id="refresh-cart" type="button" class="secondary">Refresh cart</button>
             </div>
           </div>
           <div id="cart-items" class="cart-items"></div>
-          <div id="cart-total" class="status-pill" style="margin-top:1rem;"></div>
+          <div id="cart-total" class="status-pill" style="margin-top: 1rem"></div>
         </section>
 
         <!-- View: catalog panel publishes add-to-cart events for the controller -->
@@ -57,8 +60,7 @@
     </div>
 
     <!-- Library integration: Toastify for notifications, then our MVC scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <script src="./client.js"></script>
-    <script src="./store-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0"></script>
+    <script type="module" src="./store-app.js"></script>
   </body>
 </html>
