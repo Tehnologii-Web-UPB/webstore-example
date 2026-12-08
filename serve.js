@@ -3,10 +3,10 @@
 
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('./', import.meta.url));
+const root = resolve(fileURLToPath(new URL('./', import.meta.url)));
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -22,7 +22,12 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url ?? '/', 'http://localhost');
     const pathname = decodeURIComponent(url.pathname);
-    const relative = pathname === '/' ? 'frontend/index.html' : pathname.replace(/^\/+/, '');
+    if (pathname === '/') {
+      response.writeHead(302, { location: '/frontend/index.html' });
+      response.end();
+      return;
+    }
+    const relative = pathname.replace(/^\/+/, '');
     const file = normalize(join(root, relative));
 
     if (file !== root && !file.startsWith(root + sep)) {
@@ -44,5 +49,5 @@ const server = createServer(async (request, response) => {
 server.listen(0, () => {
   const address = server.address();
   const port = address && typeof address === 'object' ? address.port : 0;
-  console.log(`http://localhost:${port}/`);
+  console.log(`http://localhost:${port}/frontend/index.html`);
 });
