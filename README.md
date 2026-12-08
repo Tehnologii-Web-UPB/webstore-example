@@ -16,7 +16,7 @@ The shop scripts are ES modules, so the pages are loaded from that server.
 ## API documentation
 
 - `api-docs/README.md` describes each endpoint in Markdown for quick reference.
-- `api-docs/openapi.yaml` is the OpenAPI contract; `api-docs/index.html` renders it through Stoplight Elements for interactive exploration.
+- `api-docs/openapi.yaml` is the OpenAPI contract; `api-docs/index.html` renders it with Swagger UI.
 
 Expect real projects to provide at least one of these formats. Markdown covers narrative context; OpenAPI feeds tooling such as Postman or code generators.
 
@@ -48,7 +48,7 @@ Workflow when adopting similar libraries:
 
 - Read the official documentation to confirm the global symbol that the CDN exposes and to copy the minimal example.
 - Load a library with a classic script tag, then load the shop module after it. `DOMContentLoaded` still runs after the module is evaluated.
-- Pin CDN URLs to explicit versions. Toastify is 1.12.0, Chart.js is 4.6.3, and Stoplight Elements is 9.0.30.
+- Pin CDN URLs to explicit versions. Toastify is 1.12.0, Chart.js is 4.6.3, and Swagger UI is 5.36.0.
 - Keep configuration objects adjacent to the component that uses them so adjustments remain localized.
 
 `npm run lint:check` runs oxlint and oxfmt. See `backend/README.md` for the API process.
